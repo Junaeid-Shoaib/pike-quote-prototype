@@ -6,7 +6,9 @@ All cost figures, rates and limits are invented assumptions. They are held in `b
 
 The app has two parts: a FastAPI backend (rules and pricing) and a Streamlit frontend (screens only). The frontend talks to the backend only through the HTTP API.
 
-**Live app:** link to be added
+**Live app:** https://pike-quote-prototype.onrender.com/
+
+The first load can take about a minute, because the free hosting stops the app when it is not being used.
 
 ## Run with uv
 
