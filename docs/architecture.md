@@ -26,8 +26,6 @@ flowchart TD
     routes --> rules
     routes --> pricing
     routes --> data
-    rules --> data
-    pricing --> data
     data --> db
     seed -->|"FastAPI builds the database at startup"| db
     script -.->|"1. starts"| backend
@@ -82,7 +80,7 @@ sequenceDiagram
     end
 ```
 
-The API routes, rules module and pricing module read from SQLite through the data-access module.
+Only the API routes read data. They get it from SQLite through the data-access module and pass it to the rules and pricing modules.
 
 ## 3. Components and requirements
 
@@ -101,8 +99,9 @@ FR-12, FR-13 and FR-15 are not being built, so no component covers them.
 
 ## 4. Design decisions
 
-- **Shape and limits are separate.** Pydantic checks the shape of the input only, for example that the number of books is a whole number. Limits, such as the most swatches per book, live in the rules module as data read from SQLite.
+- **Shape and limits are separate.** Pydantic checks the shape of the input only, for example that the number of books is a whole number. Limits, such as the most swatches per book, are data held in SQLite and checked by the rules module.
 - **The API route orders the checks.** It checks BR-1 to BR-3, then prices the order, then checks BR-5 using the lead time. The rules and pricing modules do not call each other. If any of BR-1 to BR-3 is broken, the order is not priced, so BR-5 is checked only after those are fixed.
+- **The rules and pricing modules do not read the database.** They are plain functions that are given the settings, costs and colours they need. This means they can be tested without a database.
 - **`GET /options` also returns the rule limits.** Streamlit can show them, such as "max 20", without holding its own copy. The backend still does all the checking.
 - **The colour dropdown only shows colours for the chosen material.** Streamlit uses the list from `GET /options`. The rules module still checks BR-2, because a request can reach the API without using the dropdown.
 - **The customer quote shows the date required.** The earliest delivery date is internal and appears only on the cost breakdown.
