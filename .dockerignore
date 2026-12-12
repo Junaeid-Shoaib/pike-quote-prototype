@@ -1,0 +1,8 @@
+.venv
+.git
+ai-transcripts
+.pytest_cache
+CLAUDE.md
+# "**/" means "in any folder". Without it, only the top folder is matched.
+**/*.db
+**/__pycache__
