@@ -46,14 +46,14 @@ def test_hours_are_rounded_to_2_decimal_places():
     assert hours["worker_hours"] == 1.33
 
 
-def test_lead_time_uses_worker_days_when_they_are_longer():
-    # 16 / 7.5 = 2.13, rounded up to 3, plus 3 shipping days.
-    assert pricing.lead_time_days(16, 8, SETTINGS) == 6
+def test_production_uses_worker_days_when_they_are_longer():
+    # 16 / 7.5 = 2.13, rounded up to 3.
+    assert pricing.production_days(16, 8, SETTINGS) == 3
 
 
-def test_lead_time_uses_machine_days_when_they_are_longer():
-    # 25 / 8 = 3.125, rounded up to 4, plus 3 shipping days.
-    assert pricing.lead_time_days(7.5, 25, SETTINGS) == 7
+def test_production_uses_machine_days_when_they_are_longer():
+    # 25 / 8 = 3.125, rounded up to 4.
+    assert pricing.production_days(7.5, 25, SETTINGS) == 4
 
 
 def test_price_for_wireframe_order():
@@ -72,5 +72,6 @@ def test_price_for_wireframe_order():
         "price_before_shipping": 1043.90,
         "shipping": 45.00,
         "total": 1088.90,
+        "production_days": 2,
         "lead_time_days": 5,
     }

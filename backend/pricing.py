@@ -23,14 +23,12 @@ def estimate_hours(swatches, books, settings):
     }
 
 
-def lead_time_days(worker_hours, machine_hours, settings):
+def production_days(worker_hours, machine_hours, settings):
     worker_days = worker_hours / settings["worker_hours_per_day"]
     machine_days = machine_hours / settings["machine_hours_per_day"]
 
     # Workers and machines work at the same time, so the slower one decides.
-    production_days = math.ceil(max(worker_days, machine_days))
-
-    return production_days + settings["shipping_days"]
+    return math.ceil(max(worker_days, machine_days))
 
 
 def material_cost(swatches, books, material_costs):
@@ -58,9 +56,10 @@ def price_order(swatches, books, settings, material_costs):
     )
     total = round(price_before_shipping + shipping, 2)
 
-    lead_time = lead_time_days(
+    days_to_make = production_days(
         hours["worker_hours"], hours["machine_hours"], settings
     )
+    lead_time = days_to_make + settings["shipping_days"]
 
     return {
         "materials": materials,
@@ -75,5 +74,6 @@ def price_order(swatches, books, settings, material_costs):
         "price_before_shipping": price_before_shipping,
         "shipping": shipping,
         "total": total,
+        "production_days": days_to_make,
         "lead_time_days": lead_time,
     }

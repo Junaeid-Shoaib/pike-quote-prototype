@@ -79,6 +79,7 @@ def test_quote_has_the_figures_the_screens_need(client):
     assert breakdown["worker_setup_minutes_per_swatch"] == 30
     assert breakdown["machine_setup_minutes_per_swatch"] == 60
     assert breakdown["shipping_days"] == 3
+    assert breakdown["production_days"] == 2
 
 
 def test_6_books_returns_errors_and_no_quote(client):
