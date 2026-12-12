@@ -49,7 +49,7 @@ sequenceDiagram
     alt API is not ready
         S-->>D: Show a "starting up" message
     else API is ready
-        A-->>S: Materials and their colours
+        A-->>S: Materials, their colours and rule limits
         S-->>D: Show the order form
     end
 
@@ -89,7 +89,7 @@ The API routes, rules module and pricing module read from SQLite through the dat
 | Component | Responsibility | Requirement IDs |
 |---|---|---|
 | Streamlit frontend | Takes the order, shows broken rules, the cost breakdown and the customer view. Shows a "starting up" message if the API is not ready. Holds no rules or pricing. | FR-1, FR-2, FR-3, FR-4, FR-5, FR-10, FR-11, NFR-1, NFR-2, NFR-5, NFR-9, NFR-10, NFR-11 |
-| API routes | Provide `GET /options` and the quote request. Check the shape of the input, call the rules and pricing modules in order, return the response. | FR-1, FR-4, FR-5, NFR-5, NFR-7, NFR-8 |
+| API routes | Provide `GET /options` (materials, their colours and rule limits) and the quote request. Check the shape of the input, call the rules and pricing modules in order, return the response. | FR-1, FR-4, FR-5, NFR-5, NFR-7, NFR-8 |
 | Rules module | Checks BR-1, BR-2, BR-3 and BR-5, and explains each broken one. | FR-5, FR-9, BR-1, BR-2, BR-3, BR-5, NFR-2, NFR-6, NFR-10 |
 | Pricing module | Estimates hours and lead time, then calculates material, worker and machine costs, margin, shipping and total. | FR-6, FR-7, FR-8, FR-9, FR-10, BR-4, BR-6, BR-7, BR-8, BR-9, NFR-6, NFR-10 |
 | Data-access module | The one place that reads options, rule limits and cost data from SQLite. | FR-1, FR-14, NFR-4 |
@@ -103,6 +103,9 @@ FR-12, FR-13 and FR-15 are not being built, so no component covers them.
 
 - **Shape and limits are separate.** Pydantic checks the shape of the input only, for example that the number of books is a whole number. Limits, such as the most swatches per book, live in the rules module as data read from SQLite.
 - **The API route orders the checks.** It checks BR-1 to BR-3, then prices the order, then checks BR-5 using the lead time. The rules and pricing modules do not call each other. If any of BR-1 to BR-3 is broken, the order is not priced, so BR-5 is checked only after those are fixed.
+- **`GET /options` also returns the rule limits.** Streamlit can show them, such as "max 20", without holding its own copy. The backend still does all the checking.
+- **The colour dropdown only shows colours for the chosen material.** Streamlit uses the list from `GET /options`. The rules module still checks BR-2, because a request can reach the API without using the dropdown.
+- **The customer quote shows the date required.** The earliest delivery date is internal and appears only on the cost breakdown.
 - **FastAPI builds the database on startup** from the seed file.
 - **A start script runs the API first, then Streamlit.** The API may still not be ready when the first page loads, so Streamlit shows a "starting up" message.
 - **The quote date is today's date**, set by the API. Tests pass in a fixed date, so their results do not change from day to day.
