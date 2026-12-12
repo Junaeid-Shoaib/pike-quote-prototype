@@ -9,6 +9,17 @@ from pydantic import BaseModel
 
 from backend import db, pricing, rules
 
+# Settings the designer sees in the breakdown, under the same names.
+SETTINGS_SHOWN = [
+    "worker_rate",
+    "machine_rate",
+    "shipping_per_order",
+    "shipping_per_book",
+    "worker_setup_minutes_per_swatch",
+    "machine_setup_minutes_per_swatch",
+    "shipping_days",
+]
+
 
 # These classes describe the shape of the input only. Limits are checked in rules.py.
 class Swatch(BaseModel):
@@ -25,7 +36,7 @@ class QuoteRequest(BaseModel):
 
 def get_db_path():
     # Read each time it is needed, so that tests can change it.
-    return os.environ.get("DB_PATH", "pike.db")
+    return os.environ.get("DB_PATH", db.DEFAULT_DB_PATH)
 
 
 def get_today():
@@ -52,18 +63,19 @@ def options():
     return db.get_options(get_db_path())
 
 
-def get_colours_by_material():
+def get_colours_by_material(db_path):
     colours_by_material = {}
-    for material in db.get_options(get_db_path())["materials"]:
+    for material in db.get_options(db_path)["materials"]:
         colours_by_material[material["name"]] = material["colours"]
     return colours_by_material
 
 
 @app.post("/quote")
 def quote(order: QuoteRequest, today: date = Depends(get_today)):
-    settings = db.get_settings(get_db_path())
-    material_costs = db.get_material_costs(get_db_path())
-    colours_by_material = get_colours_by_material()
+    db_path = get_db_path()
+    settings = db.get_settings(db_path)
+    material_costs = db.get_material_costs(db_path)
+    colours_by_material = get_colours_by_material(db_path)
 
     # The rules and pricing modules expect plain dictionaries.
     swatches = [swatch.model_dump() for swatch in order.swatches]
@@ -83,19 +95,10 @@ def quote(order: QuoteRequest, today: date = Depends(get_today)):
     # Internal figures, for the designer only.
     breakdown = dict(price)
     breakdown["earliest_delivery"] = today + timedelta(days=lead_time)
-    breakdown["worker_rate"] = settings["worker_rate"]
-    breakdown["machine_rate"] = settings["machine_rate"]
     # Not called "margin", because that name already holds the amount in pounds.
     breakdown["margin_rate"] = settings["margin"]
-    breakdown["shipping_per_order"] = settings["shipping_per_order"]
-    breakdown["shipping_per_book"] = settings["shipping_per_book"]
-    breakdown["worker_setup_minutes_per_swatch"] = settings[
-        "worker_setup_minutes_per_swatch"
-    ]
-    breakdown["machine_setup_minutes_per_swatch"] = settings[
-        "machine_setup_minutes_per_swatch"
-    ]
-    breakdown["shipping_days"] = settings["shipping_days"]
+    for name in SETTINGS_SHOWN:
+        breakdown[name] = settings[name]
 
     # Only what is listed here reaches the customer view.
     customer = {

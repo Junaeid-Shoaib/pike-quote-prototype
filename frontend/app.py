@@ -165,8 +165,12 @@ def show_order_screen():
 
     st.button("+ Add swatch", on_click=add_swatch)
 
-    materials = {material for material, colour in chosen}
-    colours = {colour for material, colour in chosen}
+    # A set keeps only one of each value, so repeats are not counted.
+    materials = set()
+    colours = set()
+    for material, colour in chosen:
+        materials.add(material)
+        colours.add(colour)
     st.caption(
         f"{plural(len(set(chosen)), 'swatch')} · "
         f"{plural(len(materials), 'material')} · "

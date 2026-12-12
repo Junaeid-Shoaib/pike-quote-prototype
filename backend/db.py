@@ -19,9 +19,10 @@ def build_database(db_path=DEFAULT_DB_PATH):
     connection.close()
 
 
-def read_rows(db_path, query):
+def read_rows(db_path, query, values=()):
+    # "values" fill in any "?" marks in the query.
     connection = sqlite3.connect(db_path)
-    rows = connection.execute(query).fetchall()
+    rows = connection.execute(query, values).fetchall()
     connection.close()
     return rows
 
@@ -42,14 +43,11 @@ def get_material_costs(db_path=DEFAULT_DB_PATH):
 
 
 def get_colours(material, db_path):
-    connection = sqlite3.connect(db_path)
     query = "SELECT colour FROM material_colours WHERE material = ? ORDER BY rowid"
-    rows = connection.execute(query, (material,)).fetchall()
-    connection.close()
 
     colours = []
-    for row in rows:
-        colours.append(row[0])
+    for (colour,) in read_rows(db_path, query, (material,)):
+        colours.append(colour)
     return colours
 
 
