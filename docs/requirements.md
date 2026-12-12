@@ -39,8 +39,8 @@ Priority uses MoSCoW: Must, Should, Could. "Build" shows what the prototype will
 
 | ID | Requirement | Priority | Build |
 |---|---|---|---|
-| FR-10 | The designer sees a cost breakdown: materials, worker time, machine time, margin, shipping and total. | Must | Yes |
-| FR-11 | The app shows a customer view of the quote: order details, price before shipping, shipping, total and date, with no internal costs or margin. | Must | Yes |
+| FR-10 | The designer sees a cost breakdown: materials, worker time, machine time, margin, shipping and total, with the rates used. | Must | Yes |
+| FR-11 | The app shows a customer view of the quote: order details, price before shipping, shipping, total, quote date and date required, with no internal costs or margin. | Must | Yes |
 | FR-12 | Each quote is saved with a reference number and can be looked up later. | Could | No |
 | FR-13 | The quote can be downloaded as a PDF or emailed. | Could | No |
 
@@ -59,7 +59,7 @@ The limits and formulas below are invented examples. Numbers and rates are store
 |---|---|
 | BR-1 | A book holds between 1 and 20 distinct swatches. A swatch is one material in one colour, and cannot be repeated in a book. |
 | BR-2 | A swatch's colour must be one offered for its material. |
-| BR-3 | The minimum order is 10 books. All books in an order are identical. |
+| BR-3 | An order is between 10 and 5000 books. All books in an order are identical. |
 | BR-4 | Lead time is production days plus shipping days. Production days are the larger of (worker hours ÷ worker hours available per day) and (machine hours ÷ machine hours available per day), rounded up. |
 | BR-5 | The date required must be no earlier than the quote date plus the lead time. |
 | BR-6 | Material cost is the sum, over the swatches in a book, of the cost per swatch of that material, multiplied by the number of books. |

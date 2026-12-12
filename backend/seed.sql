@@ -65,4 +65,5 @@ INSERT INTO settings (name, value) VALUES
     -- Rule limits
     ('min_swatches_per_book', 1),
     ('max_swatches_per_book', 20),
-    ('min_books', 10);
+    ('min_books', 10),
+    ('max_books', 5000);

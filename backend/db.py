@@ -65,6 +65,7 @@ def get_options(db_path=DEFAULT_DB_PATH):
         "min_swatches_per_book": settings["min_swatches_per_book"],
         "max_swatches_per_book": settings["max_swatches_per_book"],
         "min_books": settings["min_books"],
+        "max_books": settings["max_books"],
     }
 
     return {"materials": materials, "limits": limits}

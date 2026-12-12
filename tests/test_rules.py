@@ -6,6 +6,7 @@ SETTINGS = {
     "min_swatches_per_book": 1,
     "max_swatches_per_book": 20,
     "min_books": 10,
+    "max_books": 5000,
 }
 
 COLOURS_BY_MATERIAL = {
@@ -69,6 +70,18 @@ def test_6_books_is_too_few():
     messages = rules.check_order([NAVY_VELVET], 6, SETTINGS, COLOURS_BY_MATERIAL)
 
     assert messages == ["The minimum order is 10 books. You asked for 6."]
+
+
+def test_exactly_5000_books_are_allowed():
+    messages = rules.check_order([NAVY_VELVET], 5000, SETTINGS, COLOURS_BY_MATERIAL)
+
+    assert messages == []
+
+
+def test_5001_books_is_too_many():
+    messages = rules.check_order([NAVY_VELVET], 5001, SETTINGS, COLOURS_BY_MATERIAL)
+
+    assert messages == ["The maximum order is 5000 books. You asked for 5001."]
 
 
 def test_repeated_swatch_is_reported_once():

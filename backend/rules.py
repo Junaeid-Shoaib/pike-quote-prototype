@@ -60,9 +60,12 @@ def check_colours(swatches, colours_by_material):
 
 def check_books(books, settings):
     minimum = settings["min_books"]
+    maximum = settings["max_books"]
 
     if books < minimum:
         return [f"The minimum order is {minimum} books. You asked for {books}."]
+    if books > maximum:
+        return [f"The maximum order is {maximum} books. You asked for {books}."]
     return []
 
 

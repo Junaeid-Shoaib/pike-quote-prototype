@@ -49,4 +49,5 @@ def test_options_do_not_show_the_margin(tmp_path):
         "min_swatches_per_book": 1,
         "max_swatches_per_book": 20,
         "min_books": 10,
+        "max_books": 5000,
     }
