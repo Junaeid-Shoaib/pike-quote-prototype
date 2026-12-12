@@ -114,7 +114,7 @@ Every sentence of `docs/brief.md`, with long sentences split into parts. File an
 |---|---|---|
 | S1 | "This scenario is a simplified version of the Configure-Price-Quote elements of the intended Digital Decision Support system for Pike Textiles." | Context. Deliverable: `docs/requirements.md` (section 1) |
 | S2 | "A customer has asked Pike Textiles to quote for a set of swatches to form a sample book for the upholstery of a three-piece suite of furniture." | FR-1, FR-11, BR-1 |
-| S3a | "Using a web-based application," | NFR-9. Deliverable: `src/` |
+| S3a | "Using a web-based application," | NFR-9. Deliverables: `frontend/`, `backend/` |
 | S3b | "the Pike designer should be able to specify the materials, the number and variety of colours for the set of swatches," | FR-1, FR-2, BR-1, BR-2 |
 | S3c | "the number of sample books, date required, and any other requirements." | FR-3, FR-4, BR-3, BR-5 |
 | S4 | "The system should then calculate a cost for the order based on materials, volume and complexity of the job, including worker and machine time." | FR-6, FR-7, FR-9, BR-4, BR-6, BR-7 |
@@ -123,13 +123,13 @@ Every sentence of `docs/brief.md`, with long sentences split into parts. File an
 | 1 | "Produce a list of potential requirements for this app" | Deliverable: `docs/requirements.md` |
 | 2 | "Produce an architectural diagram" | Deliverable: `docs/architecture` |
 | 3 | "Sketch a user interface design for the app" | Deliverable: `docs/ui-sketch/` |
-| 4a | "Code and test at least one user interface screen of this prototype app" | NFR-6, NFR-11. Deliverables: `src/`, `tests/` |
+| 4a | "Code and test at least one user interface screen of this prototype app" | NFR-6, NFR-11. Deliverables: `frontend/`, `tests/` |
 | 4b | "(you may use any programming language of your choice, and can estimate values for materials, machine and people time, job complexity, etc)." | FR-14. Deliverables: `docs/requirements.md` (section 6), seed file |
-| 5a | "Ensure your design is able to sensibly separate configuration and costing logic rules (e.g. there may be a constraint on how many distinct swatches can be contained in a single sample book) and costing data (e.g. specific costs of materials) from the interface," | FR-14, BR-1, NFR-4, NFR-5, NFR-10. Deliverables: `src/`, seed file, `docs/design.md` |
+| 5a | "Ensure your design is able to sensibly separate configuration and costing logic rules (e.g. there may be a constraint on how many distinct swatches can be contained in a single sample book) and costing data (e.g. specific costs of materials) from the interface," | FR-14, BR-1, NFR-4, NFR-5, NFR-10. Deliverables: `backend/`, `frontend/`, seed file, `docs/design.md` |
 | 5b | "and describe how this might be achieved at scale." | NFR-8. Deliverable: `docs/design.md` |
 | D1 | "If you use AI to assist, please disclose this, and provide us with the name of the AI tool(s) used and all prompts used." | Deliverable: `docs/ai-disclosure.md` |
 | D2a | "Please send us your documents," | Deliverable: `docs/` in the Zip file |
-| D2b | "code" | Deliverables: `src/`, `tests/`, `pyproject.toml` in the Zip file |
+| D2b | "code" | Deliverables: `backend/`, `frontend/`, `tests/`, `pyproject.toml` in the Zip file |
 | D2c | "and a working executable" | NFR-12. Deliverables: `Dockerfile`, `README.md` |
 | D2d | "as a Zip file by email to me before midnight on 15 December 2026 for discussion at an online interview on either 17 or 18 December 2026." | Deliverable: submission email with Zip file attached |
 | D3a | "In the email please also send a link to a GitHub repository for your code" | Deliverables: GitHub repository, link in the email |

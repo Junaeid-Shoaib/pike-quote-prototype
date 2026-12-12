@@ -7,11 +7,18 @@ authors = [
     { name = "Perfect-Human007", email = "junaeidshoaib@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.56.0",
+]
 
-[project.scripts]
-pike-quote-prototype = "pike_quote_prototype:main"
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
 
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+[tool.pytest.ini_options]
+pythonpath = ["."]
