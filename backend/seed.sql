@@ -20,7 +20,7 @@ INSERT INTO materials (name, cost_per_swatch) VALUES
     ('Cotton velvet', 1.30),
     ('Wool weave', 1.00),
     ('Linen blend', 0.80),
-    ('lambs wool', 1.50)
+    ('lambs wool', 1.50);
 
 INSERT INTO material_colours (material, colour) VALUES
     ('Cotton velvet', 'Navy'),
