@@ -19,7 +19,8 @@ CREATE TABLE settings (
 INSERT INTO materials (name, cost_per_swatch) VALUES
     ('Cotton velvet', 1.30),
     ('Wool weave', 1.00),
-    ('Linen blend', 0.80);
+    ('Linen blend', 0.80),
+    ('lambs wool', 1.50)
 
 INSERT INTO material_colours (material, colour) VALUES
     ('Cotton velvet', 'Navy'),
@@ -45,7 +46,9 @@ INSERT INTO material_colours (material, colour) VALUES
     ('Linen blend', 'Stone'),
     ('Linen blend', 'Duck egg'),
     ('Linen blend', 'Terracotta'),
-    ('Linen blend', 'Dove grey');
+    ('Linen blend', 'Dove grey'),
+    ('lambs wool', 'black'),
+    ('lambs wool', 'white');
 
 INSERT INTO settings (name, value) VALUES
     -- Money
